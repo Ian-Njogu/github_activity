@@ -5,8 +5,9 @@ def format_event(event):
     repo = event["repo"]["name"]
     
     if event_type == "PushEvent":
-        commits = len(event['payload']['commits'])
+        commits = len(event["payload"].get("commits", []))
         return f"- Pushed {commits} commit(s) to {repo}"
+
     
     elif event_type == "IssuesEvent":
         action = event["payload"]["action"]
